@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Careers | VaultOfCodes</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/careers.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="about.html" class="logo">
+                Vault<span>OfCodes</span>
+            </a>
+
+            <nav>
+                <a href="about.html">About Us</a>
+                <a href="careers.html" class="active">Careers</a>
+            </nav>
+
+            <a href="#opportunities" class="nav-button">
+                View Opportunities
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="career-hero">
+
+        <div class="career-hero-content">
+
+            <div class="hero-badge">
+                💼 Opportunities at VaultOfCodes
+            </div>
+
+            <h1>
+                Build Your
+                <span>Career With Us.</span>
+            </h1>
+
+            <p>
+                Join a growing technology community where you can
+                learn, contribute, solve real problems and build
+                meaningful experiences.
+            </p>
+
+            <a href="#opportunities" class="primary-button">
+                Explore Opportunities ↓
+            </a>
+
+        </div>
+
+
+        <div class="career-hero-visual">
+
+            <div class="career-orbit orbit-one"></div>
+            <div class="career-orbit orbit-two"></div>
+
+            <div class="career-center-icon">
+                🚀
+            </div>
+
+            <div class="career-floating-card floating-top">
+                <span>Open Roles</span>
+                <strong>12+</strong>
+            </div>
+
+            <div class="career-floating-card floating-bottom">
+                <span>Work Modes</span>
+                <strong>Remote · Hybrid</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= OPPORTUNITIES ================= -->
+
+    <main class="opportunities-section" id="opportunities">
+
+        <div class="opportunities-heading">
+
+            <div>
+                <div class="section-label">
+                    JOIN OUR TEAM
+                </div>
+
+                <h2>
+                    Find Your Next
+                    <span>Opportunity.</span>
+                </h2>
+
+                <p>
+                    Explore jobs and internships that match your
+                    skills, interests and career goals.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- ================= SEARCH ================= -->
+
+        <div class="career-controls">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by title, skill or department..."
+                >
+
+            </div>
+
+
+            <!-- Opportunity Type -->
+
+            <div class="type-tabs">
+
+                <button
+                    class="type-tab active"
+                    data-type="all">
+                    All Opportunities
+                </button>
+
+                <button
+                    class="type-tab"
+                    data-type="Job">
+                    Jobs
+                </button>
+
+                <button
+                    class="type-tab"
+                    data-type="Internship">
+                    Internships
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FILTERS ================= -->
+
+        <div class="filters">
+
+            <div class="filter-group">
+
+                <label for="departmentFilter">
+                    Department
+                </label>
+
+                <select id="departmentFilter">
+
+                    <option value="all">
+                        All Departments
+                    </option>
+
+                    <option value="Development">
+                        Development
+                    </option>
+
+                    <option value="Engineering">
+                        Engineering
+                    </option>
+
+                    <option value="Design">
+                        Design
+                    </option>
+
+                    <option value="Marketing">
+                        Marketing
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="workModeFilter">
+                    Work Mode
+                </label>
+
+                <select id="workModeFilter">
+
+                    <option value="all">
+                        All Work Modes
+                    </option>
+
+                    <option value="Remote">
+                        Remote
+                    </option>
+
+                    <option value="Hybrid">
+                        Hybrid
+                    </option>
+
+                    <option value="On-site">
+                        On-site
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="locationFilter">
+                    Location
+                </label>
+
+                <select id="locationFilter">
+
+                    <option value="all">
+                        All Locations
+                    </option>
+
+                    <option value="India">
+                        India
+                    </option>
+
+                    <option value="Hyderabad">
+                        Hyderabad
+                    </option>
+
+                    <option value="Bengaluru">
+                        Bengaluru
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RESULTS INFO ================= -->
+
+        <div class="results-header">
+
+            <div>
+                <span id="resultsCount">6</span>
+                opportunities found
+            </div>
+
+            <button id="clearFilters" class="clear-button">
+                Clear Filters
+            </button>
+
+        </div>
+
+
+        <!-- ================= OPPORTUNITY CARDS ================= -->
+
+        <div
+            class="opportunities-grid"
+            id="opportunitiesGrid"
+        >
+
+            <!-- Cards will be generated by JavaScript -->
+
+        </div>
+
+
+        <!-- ================= LOADING STATE ================= -->
+
+        <div
+            class="career-state loading-state"
+            id="loadingState"
+            style="display: none;"
+        >
+
+            <div class="loader"></div>
+
+            <h3>Loading opportunities...</h3>
+
+            <p>
+                Please wait while we find the latest openings.
+            </p>
+
+        </div>
+
+
+        <!-- ================= EMPTY STATE ================= -->
+
+        <div
+            class="career-state empty-state"
+            id="emptyState"
+            style="display: none;"
+        >
+
+            <div class="state-icon">
+                🔎
+            </div>
+
+            <h3>No opportunities found</h3>
+
+            <p>
+                Try changing your search or filters.
+            </p>
+
+            <button
+                class="primary-button"
+                id="emptyClearButton">
+                Clear Filters
+            </button>
+
+        </div>
+
+
+        <!-- ================= ERROR STATE ================= -->
+
+        <div
+            class="career-state error-state"
+            id="errorState"
+            style="display: none;"
+        >
+
+            <div class="state-icon">
+                ⚠️
+            </div>
+
+            <h3>
+                We're unable to load opportunities.
+            </h3>
+
+            <p>
+                Please try again later.
+            </p>
+
+            <button
+                class="primary-button"
+                id="retryButton">
+                Try Again
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="career-cta">
+
+        <div class="career-cta-content">
+
+            <div class="section-label">
+                DON'T SEE YOUR ROLE?
+            </div>
+
+            <h2>
+                Keep Learning.
+                <span>Keep Building.</span>
+            </h2>
+
+            <p>
+                New opportunities can appear regularly.
+                Check back soon for the next opening.
+            </p>
+
+            <a href="about.html" class="secondary-button">
+                Learn More About Us
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <a href="about.html" class="logo">
+                    Vault<span>OfCodes</span>
+                </a>
+
+                <p>
+                    Learn. Build. Grow.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+                <a href="careers.html">
+                    Careers
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 VaultOfCodes. All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <!-- ================= OPPORTUNITY DETAILS MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="opportunityModal"
+>
+
+    <div class="opportunity-modal">
+
+        <!-- Close Button -->
+
+        <button
+            class="modal-close"
+            id="modalClose"
+            aria-label="Close">
+            ×
+        </button>
+
+
+        <!-- Modal Header -->
+
+        <div class="modal-header">
+
+            <span
+                class="modal-type"
+                id="modalType">
+                Internship
+            </span>
+
+            <h2 id="modalTitle">
+                Frontend Developer Intern
+            </h2>
+
+            <p id="modalDepartment">
+                Development
+            </p>
+
+        </div>
+
+
+        <!-- Modal Meta -->
+
+        <div class="modal-meta">
+
+            <div class="modal-meta-item">
+
+                <span class="modal-meta-icon">
+                    📍
+                </span>
+
+                <div>
+                    <small>Location</small>
+
+                    <strong id="modalLocation">
+                        India
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-meta-item">
+
+                <span class="modal-meta-icon">
+                    🌐
+                </span>
+
+                <div>
+                    <small>Work Mode</small>
+
+                    <strong id="modalWorkMode">
+                        Remote
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-meta-item">
+
+                <span class="modal-meta-icon">
+                    🎓
+                </span>
+
+                <div>
+                    <small>Experience</small>
+
+                    <strong id="modalExperience">
+                        Fresher
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-meta-item">
+
+                <span class="modal-meta-icon">
+                    ⏱
+                </span>
+
+                <div>
+                    <small>Duration</small>
+
+                    <strong id="modalDuration">
+                        2 Months
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Description -->
+
+        <div class="modal-section">
+
+            <h3>
+                About This Opportunity
+            </h3>
+
+            <p id="modalDescription">
+                Work on responsive web interfaces and gain
+                practical experience.
+            </p>
+
+        </div>
+
+
+        <!-- Skills -->
+
+        <div class="modal-section">
+
+            <h3>
+                Skills Required
+            </h3>
+
+            <div
+                class="modal-skills"
+                id="modalSkills">
+            </div>
+
+        </div>
+
+
+        <!-- Deadline -->
+
+        <div class="modal-deadline">
+
+            <div>
+
+                <small>
+                    Application Deadline
+                </small>
+
+                <strong id="modalDeadline">
+                    30 Sep 2026
+                </strong>
+
+            </div>
+
+            <span>
+                ⏳
+            </span>
+
+        </div>
+
+
+        <!-- Apply -->
+
+        <a
+            href="#"
+            target="_blank"
+            class="modal-apply"
+            id="modalApply">
+
+            Apply Now →
+
+        </a>
+
+    </div>
+
+</div>
+    <script src="js/careers.js"></script>
+
+</body>
+</html>
